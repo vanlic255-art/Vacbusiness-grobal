@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>Vacbusiness Global — Soko, Boost &amp; Play Store Kit</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased pb-24 md:pb-10">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button type="button" onclick="switchSection('market')" class="flex items-center gap-2.5 text-left shrink-0 rounded-xl p-1">
+        <div class="w-9 h-9 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center font-black text-base shadow-sm">
+          VB
+        </div>
+        <div>
+          <div class="text-base sm:text-lg font-black tracking-tight leading-none">
+            Vac<span class="text-emerald-700">business</span>
+          </div>
+          <span class="text-[10px] font-semibold text-slate-500" data-i18n="brandSub">Soko la Dunia &amp; Boost</span>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="Primary Sections">
+        <button type="button" id="secBtn-market" onclick="switchSection('market')" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition" data-i18n="secMarket">
+          Soko
+        </button>
+        <button type="button" id="secBtn-mystore" onclick="switchSection('mystore')" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition" data-i18n="secMyStore">
+          Duka Langu &amp; Boost
+        </button>
+        <button type="button" id="secBtn-storekit" onclick="switchSection('storekit')" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition" data-i18n="secStoreKit">
+          Play Store &amp; Icons
+        </button>
+        <button type="button" id="secBtn-privacy" onclick="switchSection('privacy')" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition" data-i18n="secPrivacy">
+          Privacy Policy
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <select id="countrySelect" onchange="handleCountryChange()" aria-label="Country and Currency" class="bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 rounded-xl px-2 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600 max-w-[115px] sm:max-w-[165px]"></select>
+
+        <button type="button" onclick="toggleLang()" aria-label="Toggle Language" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold px-2.5 py-2 rounded-xl transition">
+          <span id="langToggleLabel">EN</span>
+        </button>
+
+        <button type="button" onclick="openInboxModal()" class="relative bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-2 rounded-xl transition">
+          <span data-i18n="inboxLabel">Ujumbe</span>
+          <span id="unreadDot" class="hidden ml-1 inline-block w-2 h-2 rounded-full bg-rose-600"></span>
+        </button>
+
+        <button type="button" onclick="openPostModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition">
+          + <span data-i18n="postAdLabel">Tangaza</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: GLOBAL MARKETPLACE -->
+  <section id="section-market" class="max-w-6xl mx-auto px-3 sm:px-6 pt-5">
+    <div class="bg-slate-900 text-white rounded-3xl p-4 sm:p-6 mb-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block text-[11px] font-bold bg-amber-400/20 text-amber-300 px-2.5 py-0.5 rounded-full mb-1.5" data-i18n="heroPill">
+            ⭐ Featured Boost • Nchi Zote • Sarafu Papo Hapo
+          </span>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight" data-i18n="heroTitle">
+            Matangazo ya Biashara Zote Duniani
+          </h1>
+        </div>
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <button type="button" onclick="openBoostModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black px-3 py-1.5 rounded-xl transition" data-i18n="boostBannerBtn">
+            ⭐ Boost Tangazo
+          </button>
+          <button type="button" onclick="resetMarketFilters()" class="text-xs font-bold text-emerald-300 hover:underline" data-i18n="resetBtn">
+            Onyesha Dunia Yote
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center bg-white rounded-2xl p-1 text-slate-900">
+        <input
+          type="text"
+          id="searchInput"
+          oninput="renderAds()"
+          placeholder="Tafuta bidhaa, gari, nyumba, mzigo au mji..."
+          class="w-full px-3.5 py-2 text-sm bg-transparent focus:outline-none"
+        />
+        <button type="button" onclick="renderAds()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition shrink-0" data-i18n="searchBtn">
+          Tafuta
+        </button>
+      </div>
+    </div>
+
+    <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"></div>
+
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <h2 id="feedTitle" class="text-sm sm:text-base font-extrabold text-slate-800">🌍 Matangazo ya Dunia</h2>
+      <span id="adsCountLabel" class="text-xs font-semibold text-slate-500">0</span>
+    </div>
+
+    <div id="adsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <div id="emptyAdsState" class="hidden text-center py-12 px-4 bg-white rounded-3xl border border-slate-200 mt-4">
+      <p class="text-sm font-bold text-slate-800 mb-1" data-i18n="emptyTitle">Hakuna tangazo lililopatikana</p>
+      <p class="text-xs text-slate-500 mb-4" data-i18n="emptyDesc">Badilisha neno la utafutaji au weka tangazo lako mpya.</p>
+      <button type="button" onclick="resetMarketFilters()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl" data-i18n="resetBtn">
+        Onyesha Dunia Yote
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: MY STORE & BOOST MONETIZATION -->
+  <section id="section-mystore" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full" data-i18n="monetizeBadge">
+            Mfumo wa Faida • Boost &amp; Featured
+          </span>
+          <h2 class="text-xl font-black text-slate-900 mt-2" data-i18n="myStoreTitle">
+            Duka Langu &amp; Mipangilio ya Malipo ya Boost
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="myStoreSub">
+            Weka namba yako ya kupokea malipo ya Boost (Mobile Money / WhatsApp / Benki) na pandisha matangazo juu ya soko.
+          </p>
+        </div>
+        <button type="button" onclick="openBoostModal()" class="self-start sm:self-auto bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black px-4 py-2.5 rounded-xl shadow-xs transition" data-i18n="viewPackagesBtn">
+          ⭐ Vifurushi vya Boost
+        </button>
+      </div>
+
+      <form onsubmit="savePaymentSettings(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="payMethodLbl">Njia ya Malipo (M-Pesa / Mixx / Benki)</label>
+          <input type="text" id="ownerPayMethod" placeholder="Mf. M-Pesa / Mixx by Yas / Airtel Money" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 mb-1" data-i18n="payAccountLbl">Namba ya Simu / Akaunti &amp; Jina</label>
+          <input type="text" id="ownerPayAccount" placeholder="Mf. +255 7XX XXX XXX — Vacbusiness" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold py-2.5 px-4 rounded-xl transition" data-i18n="savePayBtn">
+            Hifadhi Malipo
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-black text-slate-900" data-i18n="manageListingsTitle">Simamia Matangazo (Boost, Imeuzwa, Futa)</h3>
+        <button type="button" onclick="openPostModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+          + <span data-i18n="postAdLabel">Tangaza</span>
+        </button>
+      </div>
+      <div id="myStoreList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PLAY STORE & PWA READINESS KIT + ICONS -->
+  <section id="section-storekit" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-6">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full" data-i18n="storeBadge">
+          Play Store &amp; PWA Kit
+        </span>
+        <h2 class="text-xl font-black text-slate-900 mt-2" data-i18n="storeHeading">
+          Maandalizi ya Google Play Store &amp; Ikoni (192x192 / 512x512)
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1" data-i18n="storeSub">
+          Pakua ikoni za nembo ya Vacbusiness Global, nakili assetlinks.json na maelezo ya duka, kisha fuata hatua za kupandisha.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-4 bg-slate-50/70">
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0 bg-emerald-950 flex items-center justify-center">
+              <svg id="svgIcon192" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" class="w-full h-full">
+                <rect width="192" height="192" rx="40" fill="#064e3b" />
+                <circle cx="96" cy="96" r="56" fill="none" stroke="#fbbf24" stroke-width="8" />
+                <text x="96" y="112" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="54">VB</text>
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">icon-192.png</div>
+              <div class="text-xs text-slate-500">192 × 192 px • PWA / Launcher</div>
+            </div>
+          </div>
+          <button type="button" onclick="downloadIconPng(192, 'icon-192.png')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition shrink-0" data-i18n="downloadBtn">
+            Pakua PNG
+          </button>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-4 bg-slate-50/70">
+          <div class="flex items-center gap-3.5">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden border border-slate-200 shadow-sm shrink-0 bg-emerald-950 flex items-center justify-center">
+              <svg id="svgIcon512" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-full h-full">
+                <rect width="512" height="512" rx="108" fill="#064e3b" />
+                <circle cx="256" cy="256" r="152" fill="none" stroke="#fbbf24" stroke-width="20" />
+                <text x="256" y="298" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="146">VB</text>
+                <circle cx="408" cy="112" r="24" fill="#34d399" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-sm font-extrabold text-slate-900">icon-512.png</div>
+              <div class="text-xs text-slate-500">512 × 512 px • Play Store High-Res</div>
+            </div>
+          </div>
+          <button type="button" onclick="downloadIconPng(512, 'icon-512.png')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition shrink-0" data-i18n="downloadBtn">
+            Pakua PNG
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold text-slate-900">/.well-known/assetlinks.json</span>
+              <button type="button" onclick="copyElementText('assetLinksCode')" class="bg-slate-900 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg" data-i18n="copyShortBtn">
+                Nakili
+              </button>
+            </div>
+            <pre id="assetLinksCode" class="text-[11px] bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto leading-relaxed">[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.vacbusiness.global",
+    "sha256_cert_fingerprints": ["BANDIKA_SHA256_KUTOKA_PWABUILDER_HAPA"]
+  }
+}]</pre>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold text-slate-900" data-i18n="playDescLabel">Maelezo ya Google Play Store</span>
+              <button type="button" onclick="copyElementText('playStoreDescText')" class="bg-slate-900 text-amber-300 text-[11px] font-bold px-2.5 py-1 rounded-lg" data-i18n="copyShortBtn">
+                Nakili
+              </button>
+            </div>
+            <div id="playStoreDescText" class="text-xs text-slate-700 bg-white border border-slate-200 p-3 rounded-xl leading-relaxed space-y-1.5">
+              <p><strong>App Name:</strong> Vacbusiness Global</p>
+              <p><strong>Short Description:</strong> Buy, sell &amp; promote businesses globally with instant currency conversion and direct chat.</p>
+              <p><strong>Full Description:</strong> Vacbusiness Global connects buyers, sellers, importers, exporters, and service providers across Tanzania, East Africa, UAE, China, Europe, and worldwide. Post listings in seconds, boost your ads for top visibility, convert prices across global currencies, and chat directly with sellers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5" id="checklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: BILINGUAL PRIVACY POLICY -->
+  <section id="section-privacy" class="hidden max-w-4xl mx-auto px-3 sm:px-6 pt-5">
+    <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+            Privacy Policy
+          </span>
+          <h2 id="privacyHeading" class="text-xl font-black text-slate-900 mt-2">
+            Sera ya Faragha — Vacbusiness Global
+          </h2>
+        </div>
+        <button type="button" onclick="copyPrivacyText()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl transition" data-i18n="copyBtn">
+          Nakili Sera
+        </button>
+      </div>
+
+      <div id="privacyBody" class="text-sm text-slate-700 space-y-3 leading-relaxed"></div>
+    </div>
+  </section>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-2 flex items-center justify-around" aria-label="Mobile Navigation">
+    <button type="button" onclick="switchSection('market')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+      <span data-i18n="secMarket">Soko</span>
+    </button>
+    <button type="button" onclick="switchSection('mystore')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+      <span data-i18n="mobStoreMgr">Duka &amp; Boost</span>
+    </button>
+    <button type="button" onclick="openPostModal()" class="bg-emerald-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-2xl shadow">
+      + <span data-i18n="postAdLabel">Tangaza</span>
+    </button>
+    <button type="button" onclick="switchSection('storekit')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+      <span data-i18n="mobStore">Play Store</span>
+    </button>
+    <button type="button" onclick="switchSection('privacy')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+      <span data-i18n="mobPrivacy">Faragha</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: CREATE LISTING -->
+  <div id="postModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base" data-i18n="postModalTitle">Weka Tangazo Jipya</h3>
+        <button type="button" onclick="closePostModal()" aria-label="Close" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <form id="postAdForm" onsubmit="submitNewAd(event)" class="p-5 space-y-3.5 max-h-[82vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblTitle">Kichwa cha Tangazo</label>
+          <input type="text" id="adTitle" required placeholder="Mf. Toyota Harrier 2018 au Unga wa Lishe" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblCategory">Kundi</label>
+            <select id="adCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblCountry">Nchi</label>
+            <select id="adCountry" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblCity">Mji / Eneo</label>
+            <input type="text" id="adCity" required placeholder="Mf. Dar es Salaam, Nairobi, Dubai" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPriceUsd">Bei (USD $)</label>
+            <input type="number" id="adPriceUsd" min="0" step="any" required placeholder="Mf. 450" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblSeller">Jina la Muuzaji / Kampuni</label>
+            <input type="text" id="adSeller" required placeholder="Mf. Juma Traders" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPhone">Simu / WhatsApp</label>
+            <input type="text" id="adPhone" required placeholder="Mf. +255712345678" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-2xl p-3 cursor-pointer">
+          <input type="checkbox" id="adBoostOnCreate" class="mt-0.5 rounded accent-amber-500" />
+          <span class="text-xs text-amber-950 font-semibold" data-i18n="boostOnCreateLbl">
+            ⭐ Weka alama ya Featured / Boost ili tangazo lipande juu zaidi (lipia mmiliki wa app ada ndogo).
+          </span>
+        </label>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPhoto">Picha ya Tangazo (Hiari)</label>
+          <input type="file" id="adPhotoFile" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblDesc">Maelezo ya Bidhaa / Huduma</label>
+          <textarea id="adDesc" rows="3" required placeholder="Eleza hali ya bidhaa, masharti, usafirishaji au huduma..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closePostModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100" data-i18n="cancelBtn">
+            Ghairi
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm" data-i18n="publishBtn">
+            Chapisha Tangazo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LISTING DETAILS & DIRECT CHAT -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="relative bg-slate-900">
+        <img id="detailImg" src="" alt="" class="w-full h-56 sm:h-64 object-cover" />
+        <button type="button" onclick="closeDetailModal()" aria-label="Close" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-950/75 text-white flex items-center justify-center text-lg hover:bg-slate-950">&times;</button>
+        <span id="detailCategoryBadge" class="absolute bottom-3 left-3 bg-white/95 text-slate-900 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs"></span>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[72vh] overflow-y-auto">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="detailTitle" class="text-lg sm:text-xl font-black text-slate-900"></h3>
+              <span id="detailFeaturedBadge" class="hidden text-[10px] font-black bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full">⭐ FEATURED</span>
+            </div>
+            <p id="detailLocation" class="text-xs font-semibold text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="detailPriceLocal" class="text-base sm:text-lg font-black text-emerald-700"></div>
+            <div id="detailPriceUsd" class="text-[11px] font-semibold text-slate-400"></div>
+          </div>
+        </div>
+
+        <p id="detailDesc" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div id="detailSeller" class="text-sm font-bold text-slate-900"></div>
+            <div id="detailPhone" class="text-xs font-semibold text-slate-500"></div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="detailBoostBtn" onclick="boostCurrentDetailAd()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black px-3 py-2 rounded-xl transition">
+              ⭐ Boost
+            </button>
+            <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-3">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2" data-i18n="directChatTitle">
+            Ujumbe wa Moja kwa Moja na Muuzaji
+          </h4>
+          <div id="detailThreadMessages" class="space-y-2 max-h-40 overflow-y-auto mb-3 bg-slate-50 p-3 rounded-2xl border border-slate-100"></div>
+          <form onsubmit="sendAdMessage(event)" class="flex gap-2">
+            <input type="text" id="detailChatInput" required placeholder="Andika ujumbe wako hapa..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition" data-i18n="sendBtn">
+              Tuma
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOST PACKAGES & OWNER PAYMENT INFO -->
+  <div id="boostModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base" data-i18n="boostModalTitle">⭐ Vifurushi vya Boost &amp; Malipo</h3>
+        <button type="button" onclick="closeBoostModal()" aria-label="Close" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="ownerPaymentBox" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950"></div>
+        <p class="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-900">
+          DEMO: Boost hapa ni alama ya majaribio inayohifadhiwa kwenye kifaa hiki tu. Hakuna malipo yanayochakatwa au kuthibitishwa moja kwa moja.
+        </p>
+
+        <div class="space-y-2.5">
+          <div class="border border-amber-300 bg-amber-50/70 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-black text-slate-900">⭐ Boost Siku 3</div>
+              <div class="text-[11px] text-slate-600">Tangazo linakaa juu na beji ya FEATURED kwa siku 3.</div>
+            </div>
+            <span class="text-xs font-black text-amber-900 bg-amber-200 px-2.5 py-1 rounded-xl shrink-0">$2 / TZS 5,000</span>
+          </div>
+          <div class="border border-amber-300 bg-amber-50/70 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-black text-slate-900">🚀 Boost Wiki 1</div>
+              <div class="text-[11px] text-slate-600">Mwonekano wa juu wa wiki nzima kwenye soko la nchi na dunia.</div>
+            </div>
+            <span class="text-xs font-black text-amber-900 bg-amber-200 px-2.5 py-1 rounded-xl shrink-0">$4 / TZS 10,000</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="selectAdBoostLbl">Chagua tangazo la kuwekea Boost (baada ya malipo)</label>
+          <select id="boostAdSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"></select>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeBoostModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100" data-i18n="closeBtn">
+            Funga
+          </button>
+          <button type="button" onclick="applyBoostFromModal()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-amber-400 hover:bg-amber-300 text-slate-950 transition" data-i18n="activateBoostBtn">
+            ⭐ Washa Boost Sasa
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INBOX -->
+  <div id="inboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base" data-i18n="inboxModalTitle">Kikasha cha Ujumbe</h3>
+        <button type="button" onclick="closeInboxModal()" aria-label="Close" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div id="inboxList" class="p-5 space-y-3 max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-lg"></div>
+
+  <script>
+    const COUNTRIES = [
+      { code: 'GLOBAL', nameSw: 'Dunia Yote', nameEn: 'Global', flag: '🌍', currency: 'USD', symbol: '$', rate: 1 },
+      { code: 'TZ', nameSw: 'Tanzania', nameEn: 'Tanzania', flag: '🇹🇿', currency: 'TZS', symbol: 'TSh ', rate: 2650 },
+      { code: 'KE', nameSw: 'Kenya', nameEn: 'Kenya', flag: '🇰🇪', currency: 'KES', symbol: 'KSh ', rate: 129 },
+      { code: 'UG', nameSw: 'Uganda', nameEn: 'Uganda', flag: '🇺🇬', currency: 'UGX', symbol: 'USh ', rate: 3700 },
+      { code: 'RW', nameSw: 'Rwanda', nameEn: 'Rwanda', flag: '🇷🇼', currency: 'RWF', symbol: 'FRw ', rate: 1380 },
+      { code: 'NG', nameSw: 'Nigeria', nameEn: 'Nigeria', flag: '🇳🇬', currency: 'NGN', symbol: '₦', rate: 1620 },
+      { code: 'GH', nameSw: 'Ghana', nameEn: 'Ghana', flag: '🇬🇭', currency: 'GHS', symbol: 'GH₵ ', rate: 15.8 },
+      { code: 'ZA', nameSw: 'Afrika Kusini', nameEn: 'South Africa', flag: '🇿🇦', currency: 'ZAR', symbol: 'R ', rate: 18.2 },
+      { code: 'AE', nameSw: 'Falme za Kiarabu', nameEn: 'UAE (Dubai)', flag: '🇦🇪', currency: 'AED', symbol: 'AED ', rate: 3.67 },
+      { code: 'CN', nameSw: 'Uchina', nameEn: 'China', flag: '🇨🇳', currency: 'CNY', symbol: '¥', rate: 7.24 },
+      { code: 'GB', nameSw: 'Uingereza', nameEn: 'United Kingdom', flag: '🇬🇧', currency: 'GBP', symbol: '£', rate: 0.79 },
+      { code: 'EU', nameSw: 'Ulaya (Euro)', nameEn: 'Europe (Euro)', flag: '🇪🇺', currency: 'EUR', symbol: '€', rate: 0.92 },
+      { code: 'US', nameSw: 'Marekani', nameEn: 'United States', flag: '🇺🇸', currency: 'USD', symbol: '$', rate: 1 }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', sw: 'Zote', en: 'All' },
+      { id: 'vehicles', sw: 'Magari & Usafiri', en: 'Vehicles & Transport' },
+      { id: 'property', sw: 'Nyumba & Viwanja', en: 'Property & Land' },
+      { id: 'electronics', sw: 'Simu & Elektroniki', en: 'Phones & Electronics' },
+      { id: 'wholesale', sw: 'Jumla & Uagizaji', en: 'Wholesale & Trade' },
+      { id: 'services', sw: 'Huduma & Kazi', en: 'Services & Jobs' },
+      { id: 'fashion', sw: 'Mitindo & Urembo', en: 'Fashion & Beauty' }
+    ];
+
+    const SAMPLE_ADS = [
+      {
+        id: 'ad-1',
+        title: 'Toyota Land Cruiser Prado TX — Ready for Export / Local',
+        category: 'vehicles',
+        country: 'TZ',
+        city: 'Dar es Salaam',
+        priceUsd: 24500,
+        seller: 'Kariakoo Auto & Logistics',
+        phone: '+255713000111',
+        featured: true,
+        sold: false,
+        photo: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=75',
+        desc: 'Gari safi sana, limekaguliwa kikamilifu, linapatikana Dar es Salaam na linaweza kusafirishwa kwenda nchi jirani au bandari yoyote.'
+      },
+      {
+        id: 'ad-2',
+        title: 'Commercial Plot & Warehouse Space Near Highway',
+        category: 'property',
+        country: 'KE',
+        city: 'Nairobi',
+        priceUsd: 85000,
+        seller: 'Riftline Properties',
+        phone: '+254722000222',
+        featured: true,
+        sold: false,
+        photo: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=75',
+        desc: 'Kiwanja na eneo la biashara lenye hati safi, linafaa kwa ghala, duka kubwa au kituo cha usambazaji.'
+      },
+      {
+        id: 'ad-3',
+        title: 'Bulk Solar Street Lights & Inverter Kits (MOQ 10)',
+        category: 'wholesale',
+        country: 'CN',
+        city: 'Guangzhou',
+        priceUsd: 1200,
+        seller: 'Pearl River Solar Co.',
+        phone: '+8613800000333',
+        featured: false,
+        sold: false,
+        photo: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=75',
+        desc: 'Taa za sola zenye betri imara na vifaa vya umeme wa jua kwa bei ya jumla. Tunatuma mizigo kwenda Afrika Mashariki, UAE na dunia nzima.'
+      },
+      {
+        id: 'ad-4',
+        title: 'iPhone 15 Pro Max 256GB — Sealed / Warranty',
+        category: 'electronics',
+        country: 'AE',
+        city: 'Dubai',
+        priceUsd: 980,
+        seller: 'Deira Tech Hub',
+        phone: '+971500000444',
+        featured: false,
+        sold: false,
+        photo: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75',
+        desc: 'Simu mpya kabisa zilizo kwenye boksi lake asilia. Bei nafuu kwa rejareja na oda za wafanyabiashara.'
+      },
+      {
+        id: 'ad-5',
+        title: 'Custom Packaging, Branding & Freight Clearing',
+        category: 'services',
+        country: 'GB',
+        city: 'London',
+        priceUsd: 350,
+        seller: 'GlobalBridge Advisory',
+        phone: '+447700900555',
+        featured: false,
+        sold: false,
+        photo: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=75',
+        desc: 'Huduma za ushauri wa biashara za kimataifa, vifungashio, na uratibu wa usafirishaji wa mizigo.'
+      },
+      {
+        id: 'ad-6',
+        title: 'Premium Abayas, Suits & Boutique Wholesale',
+        category: 'fashion',
+        country: 'NG',
+        city: 'Lagos',
+        priceUsd: 420,
+        seller: 'Lekki Style House',
+        phone: '+234800000666',
+        featured: false,
+        sold: false,
+        photo: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=75',
+        desc: 'Mavazi bora ya kisasa na ya kitamaduni kwa bei ya jumla na rejareja kwa maduka na wauzaji mtandaoni.'
+      }
+    ];
+
+    const I18N = {
+      sw: {
+        brandSub: 'Soko la Dunia & Boost',
+        secMarket: 'Soko',
+        secMyStore: 'Duka Langu & Boost',
+        secStoreKit: 'Play Store & Icons',
+        secPrivacy: 'Privacy Policy',
+        inboxLabel: 'Ujumbe',
+        postAdLabel: 'Tangaza',
+        heroPill: '⭐ Featured Boost • Nchi Zote • Sarafu Papo Hapo',
+        heroTitle: 'Matangazo ya Biashara Zote Duniani',
+        boostBannerBtn: '⭐ Boost Tangazo',
+        resetBtn: 'Onyesha Dunia Yote',
+        searchBtn: 'Tafuta',
+        emptyTitle: 'Hakuna tangazo lililopatikana',
+        emptyDesc: 'Badilisha neno la utafutaji au weka tangazo lako mpya.',
+        monetizeBadge: 'Mfumo wa Faida • Boost & Featured',
+        myStoreTitle: 'Duka Langu & Mipangilio ya Malipo ya Boost',
+        myStoreSub: 'Weka namba yako ya kupokea malipo ya Boost (Mobile Money / WhatsApp / Benki) na pandisha matangazo juu ya soko.',
+        viewPackagesBtn: '⭐ Vifurushi vya Boost',
+        payMethodLbl: 'Njia ya Malipo (M-Pesa / Mixx / Benki)',
+        payAccountLbl: 'Namba ya Simu / Akaunti & Jina',
+        savePayBtn: 'Hifadhi Malipo',
+        manageListingsTitle: 'Simamia Matangazo (Boost, Imeuzwa, Futa)',
+        storeBadge: 'Play Store & PWA Kit',
+        storeHeading: 'Maandalizi ya Google Play Store & Ikoni (192x192 / 512x512)',
+        storeSub: 'Pakua ikoni za nembo ya Vacbusiness Global, nakili assetlinks.json na maelezo ya duka, kisha fuata hatua za kupandisha.',
+        downloadBtn: 'Pakua PNG',
+        copyShortBtn: 'Nakili',
+        playDescLabel: 'Maelezo ya Google Play Store',
+        copyBtn: 'Nakili Sera',
+        mobStoreMgr: 'Duka & Boost',
+        mobStore: 'Play Store',
+        mobPrivacy: 'Faragha',
+        postModalTitle: 'Weka Tangazo Jipya',
+        lblTitle: 'Kichwa cha Tangazo',
+        lblCategory: 'Kundi',
+        lblCountry: 'Nchi',
+        lblCity: 'Mji / Eneo',
+        lblPriceUsd: 'Bei (USD $)',
+        lblSeller: 'Jina la Muuzaji / Kampuni',
+        lblPhone: 'Simu / WhatsApp',
+        boostOnCreateLbl: '⭐ Weka alama ya Featured / Boost ili tangazo lipande juu zaidi (lipia mmiliki wa app ada ndogo).',
+        lblPhoto: 'Picha ya Tangazo (Hiari)',
+        lblDesc: 'Maelezo ya Bidhaa / Huduma',
+        cancelBtn: 'Ghairi',
+        publishBtn: 'Chapisha Tangazo',
+        directChatTitle: 'Ujumbe wa Moja kwa Moja na Muuzaji',
+        sendBtn: 'Tuma',
+        boostModalTitle: '⭐ Vifurushi vya Boost & Malipo',
+        selectAdBoostLbl: 'Chagua tangazo la kuwekea Boost (baada ya malipo)',
+        closeBtn: 'Funga',
+        activateBoostBtn: '⭐ Washa Boost Sasa',
+        inboxModalTitle: 'Kikasha cha Ujumbe',
+        searchPlaceholder: 'Tafuta bidhaa, gari, nyumba, mzigo au mji...'
+      },
+      en: {
+        brandSub: 'Global Market & Boost',
+        secMarket: 'Market',
+        secMyStore: 'My Store & Boost',
+        secStoreKit: 'Play Store & Icons',
+        secPrivacy: 'Privacy Policy',
+        inboxLabel: 'Inbox',
+        postAdLabel: 'Post Ad',
+        heroPill: '⭐ Featured Boost • All Countries • Instant Currency',
+        heroTitle: 'Global Business Classifieds & Trade',
+        boostBannerBtn: '⭐ Boost Listing',
+        resetBtn: 'Show All Countries',
+        searchBtn: 'Search',
+        emptyTitle: 'No matching listings found',
+        emptyDesc: 'Try another search term or post a new business listing.',
+        monetizeBadge: 'Monetization • Boost & Featured',
+        myStoreTitle: 'My Store & Boost Payment Settings',
+        myStoreSub: 'Set your Boost payment details (Mobile Money / WhatsApp / Bank) and highlight listings at the top of the marketplace.',
+        viewPackagesBtn: '⭐ Boost Packages',
+        payMethodLbl: 'Payment Method (Mobile Money / Bank)',
+        payAccountLbl: 'Phone / Account Number & Name',
+        savePayBtn: 'Save Payment Info',
+        manageListingsTitle: 'Manage Listings (Boost, Sold, Delete)',
+        storeBadge: 'Play Store & PWA Kit',
+        storeHeading: 'Google Play Store Readiness & Icons (192x192 / 512x512)',
+        storeSub: 'Download Vacbusiness Global icons, copy assetlinks.json and store listing text, and follow the publishing steps.',
+        downloadBtn: 'Download PNG',
+        copyShortBtn: 'Copy',
+        playDescLabel: 'Google Play Store Listing Copy',
+        copyBtn: 'Copy Policy',
+        mobStoreMgr: 'Store & Boost',
+        mobStore: 'Play Store',
+        mobPrivacy: 'Privacy',
+        postModalTitle: 'Create New Listing',
+        lblTitle: 'Listing Title',
+        lblCategory: 'Category',
+        lblCountry: 'Country',
+        lblCity: 'City / Area',
+        lblPriceUsd: 'Price (USD $)',
+        lblSeller: 'Seller / Business Name',
+        lblPhone: 'Phone / WhatsApp',
+        boostOnCreateLbl: '⭐ Mark as Featured / Boost for top placement (pay the app owner a small boost fee).',
+        lblPhoto: 'Listing Photo (Optional)',
+        lblDesc: 'Product / Service Description',
+        cancelBtn: 'Cancel',
+        publishBtn: 'Publish Listing',
+        directChatTitle: 'Direct Message with Seller',
+        sendBtn: 'Send',
+        boostModalTitle: '⭐ Boost Packages & Payment',
+        selectAdBoostLbl: 'Select listing to Boost (after payment)',
+        closeBtn: 'Close',
+        activateBoostBtn: '⭐ Activate Boost Now',
+        inboxModalTitle: 'Messages Inbox',
+        searchPlaceholder: 'Search products, cars, property, cargo or city...'
+      }
+    };
+
+    const STORAGE_KEYS = {
+      ads: 'vacbusiness_global_ads_v1',
+      messages: 'vacbusiness_global_messages_v1',
+      country: 'vacbusiness_global_country_v1',
+      lang: 'vacbusiness_global_lang_v1',
+      payment: 'vacbusiness_global_payment_v1'
+    };
+
+    let state = {
+      lang: localStorage.getItem(STORAGE_KEYS.lang) || 'sw',
+      country: localStorage.getItem(STORAGE_KEYS.country) || 'GLOBAL',
+      category: 'all',
+      ads: loadAds(),
+      messages: loadMessages(),
+      payment: loadPayment(),
+      activeDetailAdId: null,
+      activeSection: 'market'
+    };
+
+    function loadAds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ads);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return SAMPLE_ADS.slice();
+    }
+
+    function saveAds() {
+      localStorage.setItem(STORAGE_KEYS.ads, JSON.stringify(state.ads));
+    }
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.messages);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (_) {}
+      return [
+        {
+          id: 'msg-seed-1',
+          adId: 'ad-1',
+          adTitle: 'Toyota Land Cruiser Prado TX — Ready for Export / Local',
+          sender: 'Buyer (Dar es Salaam)',
+          text: 'Habari, gari bado lipo na bei ya mwisho ni kiasi gani?',
+          time: 'Today',
+          unread: true
+        }
+      ];
+    }
+
+    function saveMessages() {
+      localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(state.messages));
+    }
+
+    function loadPayment() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.payment);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return {
+        method: 'M-Pesa / Mixx by Yas / Airtel Money',
+        account: '+255 7XX XXX XXX — Vacbusiness Global'
+      };
+    }
+
+    function savePaymentSettings(e) {
+      e.preventDefault();
+      state.payment = {
+        method: document.getElementById('ownerPayMethod').value.trim() || 'Mobile Money / Bank',
+        account: document.getElementById('ownerPayAccount').value.trim() || 'Weka namba yako hapa'
+      };
+      localStorage.setItem(STORAGE_KEYS.payment, JSON.stringify(state.payment));
+      renderPaymentBox();
+      showToast(state.lang === 'sw' ? 'Mipangilio ya malipo imehifadhiwa!' : 'Payment details saved!');
+    }
+
+    function renderPaymentBox() {
+      const mInput = document.getElementById('ownerPayMethod');
+      const aInput = document.getElementById('ownerPayAccount');
+      if (mInput) mInput.value = state.payment.method;
+      if (aInput) aInput.value = state.payment.account;
+
+      const box = document.getElementById('ownerPaymentBox');
+      if (box) {
+        box.innerHTML = state.lang === 'sw'
+          ? `<div class="font-black text-emerald-900 mb-1">Njia ya Kulipia Boost (Mmiliki wa App):</div>
+             <div><strong>Njia:</strong> ${escapeHtml(state.payment.method)}</div>
+             <div><strong>Akaunti / Simu:</strong> ${escapeHtml(state.payment.account)}</div>`
+          : `<div class="font-black text-emerald-900 mb-1">Boost Payment Destination (App Owner):</div>
+             <div><strong>Method:</strong> ${escapeHtml(state.payment.method)}</div>
+             <div><strong>Account / Phone:</strong> ${escapeHtml(state.payment.account)}</div>`;
+      }
+    }
+
+    function getCountryObj(code) {
+      return COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
+    }
+
+    function formatPrice(priceUsd, targetCountryCode) {
+      const c = getCountryObj(targetCountryCode || state.country);
+      const converted = (Number(priceUsd) || 0) * c.rate;
+      const decimals = c.currency === 'USD' || c.currency === 'GBP' || c.currency === 'EUR' || c.currency === 'AED' || c.currency === 'CNY' ? 2 : 0;
+      const formatted = converted.toLocaleString(undefined, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return `${c.symbol}${formatted} ${c.currency}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function switchSection(sec) {
+      state.activeSection = sec;
+      ['market', 'mystore', 'storekit', 'privacy'].forEach((id) => {
+        const secEl = document.getElementById(`section-${id}`);
+        if (secEl) secEl.classList.toggle('hidden', id !== sec);
+        const btnEl = document.getElementById(`secBtn-${id}`);
+        if (btnEl) {
+          btnEl.className = id === sec
+            ? 'sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
+            : 'sec-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white transition';
+        }
+      });
+      if (sec === 'mystore') renderMyStore();
+      if (sec === 'storekit') renderChecklist();
+      if (sec === 'privacy') renderPrivacy();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'sw' ? 'en' : 'sw';
+      localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+      document.documentElement.lang = state.lang;
+      applyTranslations();
+      populateCountrySelect();
+      populateCategories();
+      populateFormSelects();
+      renderAds();
+      renderPaymentBox();
+      if (state.activeSection === 'mystore') renderMyStore();
+      if (state.activeSection === 'storekit') renderChecklist();
+      if (state.activeSection === 'privacy') renderPrivacy();
+    }
+
+    function applyTranslations() {
+      const dict = I18N[state.lang] || I18N.sw;
+      document.getElementById('langToggleLabel').textContent = state.lang === 'sw' ? 'EN' : 'SW';
+      document.getElementById('searchInput').placeholder = dict.searchPlaceholder;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function populateCountrySelect() {
+      const select = document.getElementById('countrySelect');
+      select.innerHTML = COUNTRIES.map((c) => {
+        const label = state.lang === 'sw' ? c.nameSw : c.nameEn;
+        return `<option value="${c.code}" ${c.code === state.country ? 'selected' : ''}>${c.flag} ${label} (${c.currency})</option>`;
+      }).join('');
+    }
+
+    function handleCountryChange() {
+      state.country = document.getElementById('countrySelect').value;
+      localStorage.setItem(STORAGE_KEYS.country, state.country);
+      renderAds();
+      if (state.activeSection === 'mystore') renderMyStore();
+    }
+
+    function resetMarketFilters() {
+      state.country = 'GLOBAL';
+      state.category = 'all';
+      localStorage.setItem(STORAGE_KEYS.country, 'GLOBAL');
+      document.getElementById('searchInput').value = '';
+      populateCountrySelect();
+      populateCategories();
+      renderAds();
+    }
+
+    function populateCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat.id === state.category;
+        const label = state.lang === 'sw' ? cat.sw : cat.en;
+        return `<button type="button" onclick="selectCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active ? 'bg-emerald-700 text-white shadow-xs' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-100'
+        }">${label}</button>`;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.category = catId;
+      populateCategories();
+      renderAds();
+    }
+
+    function getFilteredAds() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      return state.ads
+        .filter((ad) => !ad.sold)
+        .filter((ad) => state.country === 'GLOBAL' || ad.country === state.country)
+        .filter((ad) => state.category === 'all' || ad.category === state.category)
+        .filter((ad) => {
+          if (!q) return true;
+          const hay = `${ad.title} ${ad.city} ${ad.seller} ${ad.desc} ${ad.country}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+    }
+
+    function renderAds() {
+      const cObj = getCountryObj(state.country);
+      const feedTitle = document.getElementById('feedTitle');
+      if (state.country === 'GLOBAL') {
+        feedTitle.textContent = state.lang === 'sw' ? '🌍 Matangazo ya Dunia' : '🌍 Global Business Listings';
+      } else {
+        const cName = state.lang === 'sw' ? cObj.nameSw : cObj.nameEn;
+        feedTitle.textContent = `${cObj.flag} ${cName} (${cObj.currency})`;
+      }
+
+      const list = getFilteredAds();
+      document.getElementById('adsCountLabel').textContent = `${list.length} ${state.lang === 'sw' ? 'matangazo' : 'listings'}`;
+
+      const grid = document.getElementById('adsGrid');
+      const empty = document.getElementById('emptyAdsState');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map((ad) => {
+        const adCountry = getCountryObj(ad.country);
+        const catObj = CATEGORIES.find((c) => c.id === ad.category) || CATEGORIES[0];
+        const catName = state.lang === 'sw' ? catObj.sw : catObj.en;
+        const imgSrc = ad.photo || 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=75';
+        const showUsdSub = adCountry.currency !== 'USD';
+        const borderCls = ad.featured ? 'border-amber-400 ring-1 ring-amber-300' : 'border-slate-200';
+
+        return `
+          <article onclick="openDetailModal('${ad.id}')" class="cursor-pointer bg-white rounded-3xl border ${borderCls} overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+            <div class="relative h-44 bg-slate-100">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(ad.title)}" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-3 left-3 bg-white/95 text-slate-900 text-[10px] font-extrabold px-2.5 py-1 rounded-full">
+                ${escapeHtml(catName)}
+              </span>
+              ${ad.featured ? '<span class="absolute top-3 right-3 bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-1 rounded-full shadow-xs">⭐ FEATURED</span>' : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-extrabold text-sm text-slate-900 line-clamp-2">${escapeHtml(ad.title)}</h3>
+                <p class="text-xs text-slate-500 mt-1">${adCountry.flag} ${escapeHtml(ad.city)} • ${escapeHtml(ad.seller)}</p>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-sm font-black text-emerald-700">${formatPrice(ad.priceUsd, state.country === 'GLOBAL' ? ad.country : state.country)}</div>
+                  ${showUsdSub ? `<div class="text-[10px] font-semibold text-slate-400">USD $${Number(ad.priceUsd).toLocaleString()}</div>` : ''}
+                </div>
+                <span class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl">
+                  ${state.lang === 'sw' ? 'Angalia' : 'View'}
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleBoost(adId) {
+      const ad = state.ads.find((x) => x.id === adId);
+      if (!ad) return;
+      ad.featured = !ad.featured;
+      saveAds();
+      renderAds();
+      if (state.activeSection === 'mystore') renderMyStore();
+      if (state.activeDetailAdId === adId) openDetailModal(adId);
+      showToast(
+        ad.featured
+          ? (state.lang === 'sw' ? 'Tangazo limewekwa ⭐ FEATURED juu!' : 'Listing boosted to ⭐ FEATURED!')
+          : (state.lang === 'sw' ? 'Alama ya Featured imeondolewa.' : 'Featured badge removed.')
+      );
+    }
+
+    function openBoostModal() {
+      renderPaymentBox();
+      const sel = document.getElementById('boostAdSelect');
+      sel.innerHTML = state.ads
+        .filter((a) => !a.sold)
+        .map((a) => `<option value="${a.id}">${a.featured ? '⭐ ' : ''}${escapeHtml(a.title)} (${escapeHtml(a.city)})</option>`)
+        .join('');
+      document.getElementById('boostModal').classList.remove('hidden');
+    }
+
+    function closeBoostModal() {
+      document.getElementById('boostModal').classList.add('hidden');
+    }
+
+    function applyBoostFromModal() {
+      const adId = document.getElementById('boostAdSelect').value;
+      const ad = state.ads.find((x) => x.id === adId);
+      if (!ad) return;
+      ad.featured = true;
+      saveAds();
+      renderAds();
+      if (state.activeSection === 'mystore') renderMyStore();
+      closeBoostModal();
+      showToast(state.lang === 'sw' ? 'Boost imewashwa kwenye tangazo!' : 'Boost activated on listing!');
+    }
+
+    function boostCurrentDetailAd() {
+      if (state.activeDetailAdId) toggleBoost(state.activeDetailAdId);
+    }
+
+    function renderMyStore() {
+      renderPaymentBox();
+      const container = document.getElementById('myStoreList');
+      if (!state.ads.length) {
+        container.innerHTML = `<p class="text-xs text-slate-500">${state.lang === 'sw' ? 'Hakuna matangazo bado.' : 'No listings yet.'}</p>`;
+        return;
+      }
+
+      container.innerHTML = state.ads.map((ad) => `
+        <div class="border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/60">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(ad.title)}</span>
+              ${ad.featured ? '<span class="text-[10px] font-black bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full">⭐ FEATURED</span>' : ''}
+              ${ad.sold ? `<span class="text-[10px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">${state.lang === 'sw' ? 'Imeuzwa' : 'Sold'}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(ad.city)} • ${formatPrice(ad.priceUsd, ad.country)}</div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="toggleBoost('${ad.id}')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black px-3 py-1.5 rounded-xl transition">
+              ${ad.featured ? (state.lang === 'sw' ? 'Ondoa Boost' : 'Unboost') : '⭐ Boost'}
+            </button>
+            <button type="button" onclick="toggleSold('${ad.id}')" class="bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-xl transition">
+              ${ad.sold ? (state.lang === 'sw' ? 'Rudisha Sokoni' : 'Relist') : (state.lang === 'sw' ? 'Imeuzwa' : 'Mark Sold')}
+            </button>
+            <button type="button" onclick="deleteAd('${ad.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">
+              ${state.lang === 'sw' ? 'Futa' : 'Delete'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSold(adId) {
+      const ad = state.ads.find((x) => x.id === adId);
+      if (!ad) return;
+      ad.sold = !ad.sold;
+      saveAds();
+      renderAds();
+      renderMyStore();
+    }
+
+    function deleteAd(adId) {
+      state.ads = state.ads.filter((x) => x.id !== adId);
+      saveAds();
+      renderAds();
+      renderMyStore();
+      showToast(state.lang === 'sw' ? 'Tangazo limefutwa.' : 'Listing deleted.');
+    }
+
+    function populateFormSelects() {
+      const catSel = document.getElementById('adCategory');
+      catSel.innerHTML = CATEGORIES.filter((c) => c.id !== 'all')
+        .map((c) => `<option value="${c.id}">${state.lang === 'sw' ? c.sw : c.en}</option>`)
+        .join('');
+
+      const cSel = document.getElementById('adCountry');
+      cSel.innerHTML = COUNTRIES.filter((c) => c.code !== 'GLOBAL')
+        .map((c) => `<option value="${c.code}" ${c.code === (state.country === 'GLOBAL' ? 'TZ' : state.country) ? 'selected' : ''}>${c.flag} ${state.lang === 'sw' ? c.nameSw : c.nameEn}</option>`)
+        .join('');
+    }
+
+    function openPostModal() {
+      populateFormSelects();
+      document.getElementById('postModal').classList.remove('hidden');
+    }
+
+    function closePostModal() {
+      document.getElementById('postModal').classList.add('hidden');
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitNewAd(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('adPhotoFile');
+      let photoData = '';
+      if (fileInput.files && fileInput.files[0]) {
+        const chosenFile = fileInput.files[0];
+        if (chosenFile.size > 2 * 1024 * 1024) {
+          showToast(state.lang === 'sw' ? 'Picha ni kubwa. Tumia picha isiyozidi 2MB.' : 'Image is too large. Use an image under 2MB.');
+          return;
+        }
+        try {
+          photoData = await readFileAsDataUrl(chosenFile);
+        } catch (_) {
+          showToast(state.lang === 'sw' ? 'Picha haikuweza kusomwa.' : 'Could not read the image.');
+          return;
+        }
+      }
+
+      const newAd = {
+        id: `ad-${Date.now()}`,
+        title: document.getElementById('adTitle').value.trim(),
+        category: document.getElementById('adCategory').value,
+        country: document.getElementById('adCountry').value,
+        city: document.getElementById('adCity').value.trim(),
+        priceUsd: Number(document.getElementById('adPriceUsd').value) || 0,
+        seller: document.getElementById('adSeller').value.trim(),
+        phone: document.getElementById('adPhone').value.trim(),
+        featured: Boolean(document.getElementById('adBoostOnCreate').checked),
+        sold: false,
+        photo: photoData,
+        desc: document.getElementById('adDesc').value.trim()
+      };
+
+      state.ads.unshift(newAd);
+      saveAds();
+      document.getElementById('postAdForm').reset();
+      closePostModal();
+      renderAds();
+      if (state.activeSection === 'mystore') renderMyStore();
+      showToast(state.lang === 'sw' ? 'Tangazo limechapishwa!' : 'Listing published!');
+    }
+
+    function openDetailModal(adId) {
+      const ad = state.ads.find((x) => x.id === adId);
+      if (!ad) return;
+      state.activeDetailAdId = ad.id;
+
+      const cObj = getCountryObj(ad.country);
+      const catObj = CATEGORIES.find((c) => c.id === ad.category) || CATEGORIES[0];
+
+      document.getElementById('detailImg').src = ad.photo || 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=75';
+      document.getElementById('detailImg').alt = ad.title;
+      document.getElementById('detailCategoryBadge').textContent = state.lang === 'sw' ? catObj.sw : catObj.en;
+      document.getElementById('detailTitle').textContent = ad.title;
+
+      const featBadge = document.getElementById('detailFeaturedBadge');
+      featBadge.classList.toggle('hidden', !ad.featured);
+
+      const boostBtn = document.getElementById('detailBoostBtn');
+      boostBtn.textContent = ad.featured
+        ? (state.lang === 'sw' ? '⭐ Imewekwa Boost' : '⭐ Boosted')
+        : '⭐ Boost';
+
+      document.getElementById('detailLocation').textContent = `${cObj.flag} ${ad.city}, ${state.lang === 'sw' ? cObj.nameSw : cObj.nameEn}`;
+      document.getElementById('detailPriceLocal').textContent = formatPrice(ad.priceUsd, state.country === 'GLOBAL' ? ad.country : state.country);
+      document.getElementById('detailPriceUsd').textContent = `USD $${Number(ad.priceUsd).toLocaleString()}`;
+      document.getElementById('detailDesc').textContent = ad.desc;
+      document.getElementById('detailSeller').textContent = ad.seller;
+      document.getElementById('detailPhone').textContent = ad.phone;
+
+      const cleanPhone = String(ad.phone || '').replace(/[^\d]/g, '');
+      const waText = encodeURIComponent(`Hello ${ad.seller}, I saw "${ad.title}" on Vacbusiness Global.`);
+      document.getElementById('detailWhatsappBtn').href = cleanPhone ? `https://wa.me/${cleanPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
+
+      renderDetailThread(ad.id);
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      state.activeDetailAdId = null;
+    }
+
+    function renderDetailThread(adId) {
+      const box = document.getElementById('detailThreadMessages');
+      const thread = state.messages.filter((m) => m.adId === adId);
+      if (!thread.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400">${state.lang === 'sw' ? 'Anza mazungumzo kuhusu tangazo hili.' : 'Start a conversation about this listing.'}</p>`;
+        return;
+      }
+      box.innerHTML = thread.map((m) => `
+        <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-xs">
+          <div class="flex items-center justify-between font-bold text-slate-800 mb-0.5">
+            <span>${escapeHtml(m.sender)}</span>
+            <span class="text-[10px] text-slate-400">${escapeHtml(m.time)}</span>
+          </div>
+          <p class="text-slate-700">${escapeHtml(m.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function sendAdMessage(e) {
+      e.preventDefault();
+      if (!state.activeDetailAdId) return;
+      const input = document.getElementById('detailChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const ad = state.ads.find((x) => x.id === state.activeDetailAdId);
+      state.messages.unshift({
+        id: `msg-${Date.now()}`,
+        adId: state.activeDetailAdId,
+        adTitle: ad ? ad.title : 'Listing',
+        sender: state.lang === 'sw' ? 'Wewe' : 'You',
+        text,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        unread: false
+      });
+      saveMessages();
+      input.value = '';
+      renderDetailThread(state.activeDetailAdId);
+      updateUnreadDot();
+      showToast(state.lang === 'sw' ? 'Ujumbe umetumwa!' : 'Message sent!');
+    }
+
+    function updateUnreadDot() {
+      const hasUnread = state.messages.some((m) => m.unread);
+      document.getElementById('unreadDot').classList.toggle('hidden', !hasUnread);
+    }
+
+    function openInboxModal() {
+      state.messages.forEach((m) => { m.unread = false; });
+      saveMessages();
+      updateUnreadDot();
+
+      const list = document.getElementById('inboxList');
+      if (!state.messages.length) {
+        list.innerHTML = `<p class="text-xs text-slate-500">${state.lang === 'sw' ? 'Hakuna ujumbe wowote bado.' : 'No messages yet.'}</p>`;
+      } else {
+        list.innerHTML = state.messages.map((m) => `
+          <div onclick="closeInboxModal(); openDetailModal('${escapeHtml(m.adId)}');" class="cursor-pointer border border-slate-200 hover:border-emerald-500 rounded-2xl p-3.5 transition">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold text-emerald-800 truncate">${escapeHtml(m.adTitle)}</span>
+              <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(m.time)}</span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-700">${escapeHtml(m.sender)}</div>
+            <p class="text-xs text-slate-600 mt-1">${escapeHtml(m.text)}</p>
+          </div>
+        `).join('');
+      }
+      document.getElementById('inboxModal').classList.remove('hidden');
+    }
+
+    function closeInboxModal() {
+      document.getElementById('inboxModal').classList.add('hidden');
+    }
+
+    function downloadIconPng(size, filename) {
+      const svgId = size === 512 ? 'svgIcon512' : 'svgIcon192';
+      const svgEl = document.getElementById(svgId);
+      if (!svgEl) return;
+
+      const serializer = new XMLSerializer();
+      const svgString = serializer.serializeToString(svgEl);
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+
+        canvas.toBlob((pngBlob) => {
+          if (!pngBlob) return;
+          const dlUrl = URL.createObjectURL(pngBlob);
+          const a = document.createElement('a');
+          a.href = dlUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+          showToast(`${filename} ${state.lang === 'sw' ? 'imepakuliwa!' : 'downloaded!'}`);
+        }, 'image/png');
+      };
+      img.src = url;
+    }
+
+    function copyElementText(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const text = el.innerText || el.textContent || '';
+      navigator.clipboard?.writeText(text).then(
+        () => showToast(state.lang === 'sw' ? 'Imenakiliwa!' : 'Copied to clipboard!'),
+        () => showToast(state.lang === 'sw' ? 'Nakili maandishi kwa mkono.' : 'Please copy manually.')
+      );
+    }
+
+    function renderChecklist() {
+      const itemsSw = [
+        '1. Pakua icon-192.png na icon-512.png hapa juu, na hakikisha faili kuu linaitwa index.html.',
+        '2. Pandisha kwenye tovuti yenye HTTPS (mfano Netlify Drop au Vercel) upate link ya https://...',
+        '3. Fungua pwabuilder.com, weka link yako ya https://..., kisha pakua kifurushi cha Android (.aab) na SHA-256 fingerprint.',
+        '4. Weka SHA-256 yako kwenye /.well-known/assetlinks.json kwenye tovuti yako.',
+        '5. Fungua akaunti ya Google Play Console, weka link ya Privacy Policy, pakia .aab, na tuma ukaguzi.'
+      ];
+      const itemsEn = [
+        '1. Download icon-192.png and icon-512.png above, and keep your entry file named index.html.',
+        '2. Host on an HTTPS provider (such as Netlify Drop or Vercel) to get your live https://... URL.',
+        '3. Open pwabuilder.com, enter your https://... URL, and generate your Android (.aab) package and SHA-256 fingerprint.',
+        '4. Publish your SHA-256 fingerprint inside /.well-known/assetlinks.json on your site.',
+        '5. In Google Play Console, add your Privacy Policy URL, upload the .aab bundle, and submit for review.'
+      ];
+      const items = state.lang === 'sw' ? itemsSw : itemsEn;
+      document.getElementById('checklistContainer').innerHTML = items.map((line) => `
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3">
+          <span class="font-bold text-slate-800">${escapeHtml(line)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderPrivacy() {
+      const heading = document.getElementById('privacyHeading');
+      const body = document.getElementById('privacyBody');
+
+      if (state.lang === 'sw') {
+        heading.textContent = 'Sera ya Faragha — Vacbusiness Global';
+        body.innerHTML = `
+          <p><strong>Tarehe ya Kuanza Kutumika:</strong> 2026. Sera hii inaeleza jinsi <strong>Vacbusiness Global</strong> inavyoshughulikia taarifa unapoangalia au kuweka matangazo ya biashara, kutumia ubadilishaji wa sarafu, kuweka Boost, au kuwasiliana na wauzaji.</p>
+          <p><strong>1. Taarifa Unazoweka:</strong> Unapochapisha tangazo au kutuma ujumbe, taarifa kama kichwa cha tangazo, kundi, nchi, mji, bei, maelezo, picha, na namba ya simu/WhatsApp hutumika kuonyesha tangazo na kuwawezesha wanunuzi kuwasiliana na muuzaji.</p>
+          <p><strong>2. Uhifadhi Kwenye Kifaa:</strong> Katika toleo hili la majaribio, matangazo, ujumbe na mipangilio huhifadhiwa kwenye kifaa hiki (<em>localStorage</em>). Havishirikishwi na watumiaji wengine wala kuhifadhiwa kwenye seva.</p>
+          <p><strong>3. Mawasiliano na Malipo ya Boost:</strong> Ukiwasiliana na muuzaji kupitia ujumbe au WhatsApp, mawasiliano hayo hufanyika moja kwa moja kati ya wahusika. Malipo ya Boost/Featured hupangwa kati ya mtumiaji na msimamizi wa jukwaa kulingana na maelekezo yaliyowekwa.</p>
+          <p><strong>4. Haki Zako &amp; Usalama:</strong> Unaweza kuhariri, kuweka "Imeuzwa", au kufuta matangazo yako wakati wowote ndani ya sehemu ya <em>Duka Langu &amp; Boost</em>.</p>
+        `;
+      } else {
+        heading.textContent = 'Privacy Policy — Vacbusiness Global';
+        body.innerHTML = `
+          <p><strong>Effective Date:</strong> 2026. This Privacy Policy explains how <strong>Vacbusiness Global</strong> handles information when you browse or post business listings, convert currencies, use Boost placements, or message sellers.</p>
+          <p><strong>1. Information You Provide:</strong> When posting a listing or sending a message, details such as listing title, category, country, city, price, description, optional image, and phone/WhatsApp contact are used to display the listing and connect buyers with sellers.</p>
+          <p><strong>2. Local &amp; Device Storage:</strong> In this demo build, listings, messages, and preferences are stored only in this device's browser (<em>localStorage</em>). They are not shared with other users or stored on a central server.</p>
+          <p><strong>3. Seller Contact &amp; Boost Payments:</strong> Direct messages and WhatsApp chats connect users with sellers. Optional Boost/Featured placements follow the payment instructions configured for the platform.</p>
+          <p><strong>4. Your Controls:</strong> You can update status, mark items as sold, or delete listings at any time from the <em>My Store &amp; Boost</em> section.</p>
+        `;
+      }
+    }
+
+    function copyPrivacyText() {
+      const text = document.getElementById('privacyBody').innerText;
+      navigator.clipboard?.writeText(text).then(
+        () => showToast(state.lang === 'sw' ? 'Sera ya Faragha imenakiliwa!' : 'Privacy Policy copied!'),
+        () => showToast(state.lang === 'sw' ? 'Nakili maandishi ya sera.' : 'Copy policy text manually.')
+      );
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.lang = state.lang;
+      applyTranslations();
+      populateCountrySelect();
+      populateCategories();
+      populateFormSelects();
+      renderPaymentBox();
+      renderAds();
+      renderChecklist();
+      renderPrivacy();
+      updateUnreadDot();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -289,19 +289,19 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-2 flex items-center justify-around" aria-label="Mobile Navigation">
-    <button type="button" data-mobile-section="market" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+    <button type="button" data-mobile-section="market" onclick="switchSection('market')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
       <span data-i18n="secMarket">Soko</span>
     </button>
-    <button type="button" data-mobile-section="mystore" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+    <button type="button" data-mobile-section="mystore" onclick="switchSection('mystore')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
       <span data-i18n="mobStoreMgr">Duka &amp; Boost</span>
     </button>
-    <button type="button" data-mobile-action="post" class="bg-emerald-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-2xl shadow">
+    <button type="button" data-mobile-action="post" onclick="openPostModal()" class="bg-emerald-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-2xl shadow">
       + <span data-i18n="postAdLabel">Tangaza</span>
     </button>
-    <button type="button" data-mobile-section="storekit" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+    <button type="button" data-mobile-section="storekit" onclick="switchSection('storekit')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
       <span data-i18n="mobStore">Play Store</span>
     </button>
-    <button type="button" data-mobile-section="privacy" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
+    <button type="button" data-mobile-section="privacy" onclick="switchSection('privacy')" class="flex flex-col items-center text-[11px] font-bold text-slate-800 p-1">
       <span data-i18n="mobPrivacy">Faragha</span>
     </button>
   </nav>

@@ -9,17 +9,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.svg" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="./styles.css" />
 
   <style>
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -549,7 +539,7 @@
         phone: '+255713000111',
         featured: true,
         sold: false,
-        photo: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=75',
+        photo: './images/vehicle.svg',
         desc: 'Gari safi sana, limekaguliwa kikamilifu, linapatikana Dar es Salaam na linaweza kusafirishwa kwenda nchi jirani au bandari yoyote.'
       },
       {
@@ -563,7 +553,7 @@
         phone: '+254722000222',
         featured: true,
         sold: false,
-        photo: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=75',
+        photo: './images/property.svg',
         desc: 'Kiwanja na eneo la biashara lenye hati safi, linafaa kwa ghala, duka kubwa au kituo cha usambazaji.'
       },
       {
@@ -577,7 +567,7 @@
         phone: '+8613800000333',
         featured: false,
         sold: false,
-        photo: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=75',
+        photo: './images/solar.svg',
         desc: 'Taa za sola zenye betri imara na vifaa vya umeme wa jua kwa bei ya jumla. Tunatuma mizigo kwenda Afrika Mashariki, UAE na dunia nzima.'
       },
       {
@@ -591,7 +581,7 @@
         phone: '+971500000444',
         featured: false,
         sold: false,
-        photo: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75',
+        photo: './images/electronics.svg',
         desc: 'Simu mpya kabisa zilizo kwenye boksi lake asilia. Bei nafuu kwa rejareja na oda za wafanyabiashara.'
       },
       {
@@ -605,7 +595,7 @@
         phone: '+447700900555',
         featured: false,
         sold: false,
-        photo: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=75',
+        photo: './images/services.svg',
         desc: 'Huduma za ushauri wa biashara za kimataifa, vifungashio, na uratibu wa usafirishaji wa mizigo.'
       },
       {
@@ -619,7 +609,7 @@
         phone: '+234800000666',
         featured: false,
         sold: false,
-        photo: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=75',
+        photo: './images/fashion.svg',
         desc: 'Mavazi bora ya kisasa na ya kitamaduni kwa bei ya jumla na rejareja kwa maduka na wauzaji mtandaoni.'
       }
     ];
@@ -993,7 +983,7 @@
         const adCountry = getCountryObj(ad.country);
         const catObj = CATEGORIES.find((c) => c.id === ad.category) || CATEGORIES[0];
         const catName = state.lang === 'sw' ? catObj.sw : catObj.en;
-        const imgSrc = ad.photo || 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=75';
+        const imgSrc = ad.photo || './images/fallback.svg';
         const showUsdSub = adCountry.currency !== 'USD';
         const borderCls = ad.featured ? 'border-amber-400 ring-1 ring-amber-300' : 'border-slate-200';
 
@@ -1201,7 +1191,7 @@
       const cObj = getCountryObj(ad.country);
       const catObj = CATEGORIES.find((c) => c.id === ad.category) || CATEGORIES[0];
 
-      document.getElementById('detailImg').src = ad.photo || 'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=75';
+      document.getElementById('detailImg').src = ad.photo || './images/fallback.svg';
       document.getElementById('detailImg').alt = ad.title;
       document.getElementById('detailCategoryBadge').textContent = state.lang === 'sw' ? catObj.sw : catObj.en;
       document.getElementById('detailTitle').textContent = ad.title;

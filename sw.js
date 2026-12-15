@@ -1,10 +1,18 @@
-const CACHE_NAME = "vacbusiness-v1";
+const CACHE_NAME = "vacbusiness-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./styles.css",
   "./icon-192.svg",
-  "./icon-512.svg"
+  "./icon-512.svg",
+  "./images/fallback.svg",
+  "./images/vehicle.svg",
+  "./images/property.svg",
+  "./images/solar.svg",
+  "./images/electronics.svg",
+  "./images/services.svg",
+  "./images/fashion.svg"
 ];
 
 self.addEventListener("install", (event) => {

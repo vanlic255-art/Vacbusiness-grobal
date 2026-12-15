@@ -55,6 +55,10 @@
           <span id="langToggleLabel">EN</span>
         </button>
 
+        <button type="button" id="authButton" onclick="openAuthModal()" class="hidden md:block bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-2 rounded-xl transition">
+          Ingia / Jisajili
+        </button>
+
         <button type="button" onclick="openInboxModal()" class="relative bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-2.5 py-2 rounded-xl transition">
           <span data-i18n="inboxLabel">Ujumbe</span>
           <span id="unreadDot" class="hidden ml-1 inline-block w-2 h-2 rounded-full bg-rose-600"></span>
@@ -161,9 +165,14 @@
     <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-black text-slate-900" data-i18n="manageListingsTitle">Simamia Matangazo (Boost, Imeuzwa, Futa)</h3>
-        <button type="button" onclick="openPostModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
-          + <span data-i18n="postAdLabel">Tangaza</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="accountActionButton" onclick="openAuthModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-xl">
+            Ingia / Jisajili
+          </button>
+          <button type="button" onclick="openPostModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+            + <span data-i18n="postAdLabel">Tangaza</span>
+          </button>
+        </div>
       </div>
       <div id="myStoreList" class="space-y-3"></div>
     </div>
@@ -353,16 +362,9 @@
           </div>
         </div>
 
-        <label class="flex items-start gap-2.5 bg-amber-50 border border-amber-200 rounded-2xl p-3 cursor-pointer">
-          <input type="checkbox" id="adBoostOnCreate" class="mt-0.5 rounded accent-amber-500" />
-          <span class="text-xs text-amber-950 font-semibold" data-i18n="boostOnCreateLbl">
-            ⭐ Weka alama ya Featured / Boost ili tangazo lipande juu zaidi (lipia mmiliki wa app ada ndogo).
-          </span>
-        </label>
-
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPhoto">Picha ya Tangazo (Hiari)</label>
-          <input type="file" id="adPhotoFile" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100" />
+          <input type="file" id="adPhotoFile" accept="image/jpeg,image/png,image/webp,image/gif" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-800 hover:file:bg-emerald-100" />
         </div>
 
         <div>
@@ -449,7 +451,7 @@
       <div class="p-5 space-y-4">
         <div id="ownerPaymentBox" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950"></div>
         <p class="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-900">
-          DEMO: Boost hapa ni alama ya majaribio inayohifadhiwa kwenye kifaa hiki tu. Hakuna malipo yanayochakatwa au kuthibitishwa moja kwa moja.
+          DEMO: Boost ni alama ya majaribio tu. Hakuna malipo yanayochakatwa au kuthibitishwa; usichukulie alama hii kama uthibitisho wa malipo.
         </p>
 
         <div class="space-y-2.5">
@@ -483,6 +485,31 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTH -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-bold text-base" data-i18n="accountTitle">Akaunti ya Vacbusiness</h3>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form id="authForm" onsubmit="submitAuth(event)" class="p-5 space-y-3">
+        <p id="authModeHelp" class="text-xs text-slate-600">Ingia au fungua akaunti ili kuchapisha na kusimamia matangazo yako.</p>
+        <label class="block text-xs font-bold text-slate-700">
+          <span data-i18n="emailLabel">Barua pepe</span>
+          <input type="email" id="authEmail" required autocomplete="email" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </label>
+        <label class="block text-xs font-bold text-slate-700">
+          <span data-i18n="passwordLabel">Nenosiri</span>
+          <input type="password" id="authPassword" required minlength="8" autocomplete="current-password" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </label>
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <button type="button" id="authModeButton" onclick="toggleAuthMode()" class="text-xs font-bold text-emerald-800 underline">Fungua akaunti</button>
+          <button type="submit" id="authSubmitButton" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white">Ingia</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -668,7 +695,10 @@
         closeBtn: 'Funga',
         activateBoostBtn: '⭐ Washa Boost Sasa',
         inboxModalTitle: 'Kikasha cha Ujumbe',
-        searchPlaceholder: 'Tafuta bidhaa, gari, nyumba, mzigo au mji...'
+        searchPlaceholder: 'Tafuta bidhaa, gari, nyumba, mzigo au mji...',
+        accountTitle: 'Akaunti ya Vacbusiness',
+        emailLabel: 'Barua pepe',
+        passwordLabel: 'Nenosiri'
       },
       en: {
         brandSub: 'Global Market & Boost',
@@ -723,7 +753,10 @@
         closeBtn: 'Close',
         activateBoostBtn: '⭐ Activate Boost Now',
         inboxModalTitle: 'Messages Inbox',
-        searchPlaceholder: 'Search products, cars, property, cargo or city...'
+        searchPlaceholder: 'Search products, cars, property, cargo or city...',
+        accountTitle: 'Vacbusiness account',
+        emailLabel: 'Email',
+        passwordLabel: 'Password'
       }
     };
 
@@ -735,6 +768,10 @@
       payment: 'vacbusiness_global_payment_v1'
     };
 
+    const SUPABASE_URL = 'https://qfgrjlyigdwpdrzjyxhr.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7MSEes92RgDM3TkFdAcHpA_6bDd5su0';
+    const AUTH_STORAGE_KEY = 'vacbusiness_supabase_session_v1';
+
     let state = {
       lang: localStorage.getItem(STORAGE_KEYS.lang) || 'sw',
       country: localStorage.getItem(STORAGE_KEYS.country) || 'GLOBAL',
@@ -742,9 +779,193 @@
       ads: loadAds(),
       messages: loadMessages(),
       payment: loadPayment(),
+      session: loadSession(),
+      user: null,
+      authMode: 'signin',
       activeDetailAdId: null,
       activeSection: 'market'
     };
+
+    function loadSession() {
+      try {
+        return JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null');
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function supabaseRequest(path, options = {}) {
+      const send = (token) => {
+        const headers = new Headers(options.headers || {});
+        headers.set('apikey', SUPABASE_PUBLISHABLE_KEY);
+        headers.set('Authorization', `Bearer ${token}`);
+        if (options.body && !(options.body instanceof Blob)) headers.set('Content-Type', 'application/json');
+        return fetch(`${SUPABASE_URL}${path}`, { ...options, headers });
+      };
+      let response = await send(state.session?.access_token || SUPABASE_PUBLISHABLE_KEY);
+      if (response.status === 401 && state.session?.refresh_token && !path.includes('/auth/v1/token')) {
+        const refreshResponse = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: state.session.refresh_token })
+        });
+        if (refreshResponse.ok) {
+          state.session = await refreshResponse.json();
+          state.user = state.session.user;
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(state.session));
+          response = await send(state.session.access_token);
+        }
+      }
+      if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(detail || `Supabase request failed (${response.status})`);
+      }
+      if (response.status === 204) return null;
+      return response.json();
+    }
+
+    function updateAuthButton() {
+      const button = document.getElementById('authButton');
+      const actionButton = document.getElementById('accountActionButton');
+      const label = state.user
+        ? `${state.user.email} · ${state.lang === 'sw' ? 'Toka' : 'Sign out'}`
+        : (state.lang === 'sw' ? 'Ingia / Jisajili' : 'Sign in / Register');
+      [button, actionButton].filter(Boolean).forEach((el) => {
+        el.textContent = label;
+        el.onclick = state.user ? signOut : openAuthModal;
+      });
+    }
+
+    function openAuthModal() {
+      state.authMode = 'signin';
+      renderAuthMode();
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function toggleAuthMode() {
+      state.authMode = state.authMode === 'signin' ? 'signup' : 'signin';
+      renderAuthMode();
+    }
+
+    function renderAuthMode() {
+      const sw = state.lang === 'sw';
+      const isSignup = state.authMode === 'signup';
+      document.getElementById('authSubmitButton').textContent = isSignup
+        ? (sw ? 'Jisajili' : 'Create account')
+        : (sw ? 'Ingia' : 'Sign in');
+      document.getElementById('authModeButton').textContent = isSignup
+        ? (sw ? 'Tayari una akaunti? Ingia' : 'Already have an account? Sign in')
+        : (sw ? 'Fungua akaunti' : 'Create an account');
+      document.getElementById('authModeHelp').textContent = sw
+        ? 'Ingia au fungua akaunti ili kuchapisha na kusimamia matangazo yako.'
+        : 'Sign in or create an account to post and manage your listings.';
+    }
+
+    async function submitAuth(event) {
+      event.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const signup = state.authMode === 'signup';
+      try {
+        const result = await supabaseRequest(
+          signup ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password',
+          { method: 'POST', body: JSON.stringify({ email, password }) }
+        );
+        if (!result.access_token) {
+          showToast(state.lang === 'sw' ? 'Angalia barua pepe kuthibitisha akaunti yako, kisha ingia.' : 'Check your email to confirm your account, then sign in.');
+          return;
+        }
+        state.session = result;
+        state.user = result.user;
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(result));
+        updateAuthButton();
+        closeAuthModal();
+        await loadRemoteAds();
+        if (state.activeSection === 'mystore') renderMyStore();
+        showToast(state.lang === 'sw' ? 'Umeingia kwenye akaunti.' : 'Signed in successfully.');
+      } catch (error) {
+        console.error('Authentication failed:', error);
+        showToast(state.lang === 'sw' ? 'Imeshindikana kuingia. Kagua barua pepe/nenosiri na Supabase Auth.' : 'Sign in failed. Check your credentials and Supabase Auth settings.');
+      }
+    }
+
+    async function signOut() {
+      try {
+        if (state.session?.access_token) {
+          await supabaseRequest('/auth/v1/logout', { method: 'POST' });
+        }
+      } catch (error) {
+        console.error('Sign out failed:', error);
+      } finally {
+        state.session = null;
+        state.user = null;
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        updateAuthButton();
+        renderMyStore();
+      }
+    }
+
+    function toAppAd(row) {
+      return {
+        id: row.id,
+        ownerId: row.owner_id,
+        title: row.title,
+        category: row.category,
+        country: row.country,
+        city: row.city,
+        priceUsd: Number(row.price_usd),
+        seller: row.seller,
+        phone: row.phone,
+        featured: row.featured,
+        sold: row.sold,
+        photo: row.photo_url || '',
+        desc: row.description
+      };
+    }
+
+    async function loadRemoteAds() {
+      try {
+        const rows = await supabaseRequest('/rest/v1/ads?select=*&order=created_at.desc');
+        state.ads = rows.map(toAppAd);
+        renderAds();
+        if (state.activeSection === 'mystore') renderMyStore();
+      } catch (error) {
+        console.error('Loading listings from Supabase failed:', error);
+        showToast(state.lang === 'sw' ? 'Matangazo ya seva hayajapakiwa. Jaribu tena baadaye.' : 'Could not load shared listings. Try again later.');
+      }
+    }
+
+    async function initializeSupabase() {
+      if (state.session?.access_token) {
+        try {
+          state.user = await supabaseRequest('/auth/v1/user');
+        } catch (error) {
+          console.warn('Saved session is no longer valid:', error);
+          state.session = null;
+          state.user = null;
+          localStorage.removeItem(AUTH_STORAGE_KEY);
+        }
+      }
+      updateAuthButton();
+      await loadRemoteAds();
+    }
+
+    async function uploadAdPhoto(dataUrl) {
+      if (!dataUrl) return null;
+      const blob = await (await fetch(dataUrl)).blob();
+      const extension = blob.type.split('/')[1] || 'jpg';
+      const path = `${state.user.id}/${crypto.randomUUID()}.${extension}`;
+      await supabaseRequest(`/storage/v1/object/ad-photos/${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type, 'x-upsert': 'false' },
+        body: blob
+      });
+      return `${SUPABASE_URL}/storage/v1/object/public/ad-photos/${path}`;
+    }
 
     function loadAds() {
       try {
@@ -880,6 +1101,7 @@
       localStorage.setItem(STORAGE_KEYS.lang, state.lang);
       document.documentElement.lang = state.lang;
       applyTranslations();
+      updateAuthButton();
       populateCountrySelect();
       populateCategories();
       populateFormSelects();
@@ -1016,28 +1238,52 @@
       }).join('');
     }
 
-    function toggleBoost(adId) {
+    async function updateOwnedAd(ad, updates) {
+      if (!state.user || ad.ownerId !== state.user.id) {
+        showToast(state.lang === 'sw' ? 'Unaweza kusimamia matangazo yako tu.' : 'You can only manage your own listings.');
+        return false;
+      }
+      const rows = await supabaseRequest(`/rest/v1/ads?id=eq.${encodeURIComponent(ad.id)}&owner_id=eq.${encodeURIComponent(state.user.id)}&select=*`, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=representation' },
+        body: JSON.stringify(updates)
+      });
+      if (!rows.length) throw new Error('Listing was not updated; it may no longer be available.');
+      Object.assign(ad, toAppAd(rows[0]));
+      return true;
+    }
+
+    async function toggleBoost(adId) {
       const ad = state.ads.find((x) => x.id === adId);
       if (!ad) return;
-      ad.featured = !ad.featured;
-      saveAds();
-      renderAds();
-      if (state.activeSection === 'mystore') renderMyStore();
-      if (state.activeDetailAdId === adId) openDetailModal(adId);
-      showToast(
-        ad.featured
-          ? (state.lang === 'sw' ? 'Tangazo limewekwa ⭐ FEATURED juu!' : 'Listing boosted to ⭐ FEATURED!')
-          : (state.lang === 'sw' ? 'Alama ya Featured imeondolewa.' : 'Featured badge removed.')
-      );
+      try {
+        const featured = !ad.featured;
+        if (!await updateOwnedAd(ad, { featured })) return;
+        renderAds();
+        if (state.activeSection === 'mystore') renderMyStore();
+        if (state.activeDetailAdId === adId) openDetailModal(adId);
+        showToast(featured
+          ? (state.lang === 'sw' ? 'Tangazo limewekewa alama ya Featured.' : 'Listing marked as featured.')
+          : (state.lang === 'sw' ? 'Alama ya Featured imeondolewa.' : 'Featured badge removed.'));
+      } catch (error) {
+        console.error('Updating listing boost failed:', error);
+        showToast(state.lang === 'sw' ? 'Imeshindikana kusasisha tangazo.' : 'Could not update listing.');
+      }
     }
 
     function openBoostModal() {
       renderPaymentBox();
       const sel = document.getElementById('boostAdSelect');
       sel.innerHTML = state.ads
-        .filter((a) => !a.sold)
+        .filter((a) => !a.sold && a.ownerId === state.user?.id)
         .map((a) => `<option value="${a.id}">${a.featured ? '⭐ ' : ''}${escapeHtml(a.title)} (${escapeHtml(a.city)})</option>`)
         .join('');
+      if (!state.user) {
+        closeBoostModal();
+        openAuthModal();
+        showToast(state.lang === 'sw' ? 'Ingia ili kusimamia Boost ya tangazo lako.' : 'Sign in to manage boosts for your listings.');
+        return;
+      }
       document.getElementById('boostModal').classList.remove('hidden');
     }
 
@@ -1045,16 +1291,20 @@
       document.getElementById('boostModal').classList.add('hidden');
     }
 
-    function applyBoostFromModal() {
+    async function applyBoostFromModal() {
       const adId = document.getElementById('boostAdSelect').value;
       const ad = state.ads.find((x) => x.id === adId);
       if (!ad) return;
-      ad.featured = true;
-      saveAds();
-      renderAds();
-      if (state.activeSection === 'mystore') renderMyStore();
-      closeBoostModal();
-      showToast(state.lang === 'sw' ? 'Boost imewashwa kwenye tangazo!' : 'Boost activated on listing!');
+      try {
+        if (!await updateOwnedAd(ad, { featured: true })) return;
+        renderAds();
+        if (state.activeSection === 'mystore') renderMyStore();
+        closeBoostModal();
+        showToast(state.lang === 'sw' ? 'Alama ya Featured imewekwa.' : 'Featured badge applied.');
+      } catch (error) {
+        console.error('Applying listing boost failed:', error);
+        showToast(state.lang === 'sw' ? 'Imeshindikana kuweka Boost.' : 'Could not apply boost.');
+      }
     }
 
     function boostCurrentDetailAd() {
@@ -1064,12 +1314,17 @@
     function renderMyStore() {
       renderPaymentBox();
       const container = document.getElementById('myStoreList');
-      if (!state.ads.length) {
+      if (!state.user) {
+        container.innerHTML = `<div class="text-xs text-slate-600">${state.lang === 'sw' ? 'Ingia au jisajili ili kuona na kusimamia matangazo yako.' : 'Sign in or create an account to see and manage your listings.'} <button type="button" onclick="openAuthModal()" class="ml-1 font-bold text-emerald-800 underline">${state.lang === 'sw' ? 'Ingia' : 'Sign in'}</button></div>`;
+        return;
+      }
+      const ownedAds = state.ads.filter((ad) => ad.ownerId === state.user.id);
+      if (!ownedAds.length) {
         container.innerHTML = `<p class="text-xs text-slate-500">${state.lang === 'sw' ? 'Hakuna matangazo bado.' : 'No listings yet.'}</p>`;
         return;
       }
 
-      container.innerHTML = state.ads.map((ad) => `
+      container.innerHTML = ownedAds.map((ad) => `
         <div class="border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/60">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
@@ -1094,21 +1349,32 @@
       `).join('');
     }
 
-    function toggleSold(adId) {
+    async function toggleSold(adId) {
       const ad = state.ads.find((x) => x.id === adId);
       if (!ad) return;
-      ad.sold = !ad.sold;
-      saveAds();
-      renderAds();
-      renderMyStore();
+      try {
+        await updateOwnedAd(ad, { sold: !ad.sold });
+        renderAds();
+        renderMyStore();
+      } catch (error) {
+        console.error('Updating listing status failed:', error);
+        showToast(state.lang === 'sw' ? 'Imeshindikana kusasisha hali ya tangazo.' : 'Could not update listing status.');
+      }
     }
 
-    function deleteAd(adId) {
-      state.ads = state.ads.filter((x) => x.id !== adId);
-      saveAds();
-      renderAds();
-      renderMyStore();
-      showToast(state.lang === 'sw' ? 'Tangazo limefutwa.' : 'Listing deleted.');
+    async function deleteAd(adId) {
+      const ad = state.ads.find((x) => x.id === adId);
+      if (!ad || !state.user || ad.ownerId !== state.user.id) return;
+      try {
+        await supabaseRequest(`/rest/v1/ads?id=eq.${encodeURIComponent(ad.id)}&owner_id=eq.${encodeURIComponent(state.user.id)}`, { method: 'DELETE' });
+        state.ads = state.ads.filter((x) => x.id !== adId);
+        renderAds();
+        renderMyStore();
+        showToast(state.lang === 'sw' ? 'Tangazo limefutwa.' : 'Listing deleted.');
+      } catch (error) {
+        console.error('Deleting listing failed:', error);
+        showToast(state.lang === 'sw' ? 'Imeshindikana kufuta tangazo.' : 'Could not delete listing.');
+      }
     }
 
     function populateFormSelects() {
@@ -1124,6 +1390,11 @@
     }
 
     function openPostModal() {
+      if (!state.user) {
+        openAuthModal();
+        showToast(state.lang === 'sw' ? 'Ingia au jisajili kabla ya kuweka tangazo.' : 'Sign in or create an account before posting.');
+        return;
+      }
       populateFormSelects();
       document.getElementById('postModal').classList.remove('hidden');
     }
@@ -1143,12 +1414,20 @@
 
     async function submitNewAd(e) {
       e.preventDefault();
+      if (!state.user) {
+        openAuthModal();
+        return;
+      }
       const fileInput = document.getElementById('adPhotoFile');
       let photoData = '';
       if (fileInput.files && fileInput.files[0]) {
         const chosenFile = fileInput.files[0];
         if (chosenFile.size > 2 * 1024 * 1024) {
           showToast(state.lang === 'sw' ? 'Picha ni kubwa. Tumia picha isiyozidi 2MB.' : 'Image is too large. Use an image under 2MB.');
+          return;
+        }
+        if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(chosenFile.type)) {
+          showToast(state.lang === 'sw' ? 'Tumia picha ya JPG, PNG, WebP au GIF.' : 'Use a JPG, PNG, WebP, or GIF image.');
           return;
         }
         try {
@@ -1160,7 +1439,6 @@
       }
 
       const newAd = {
-        id: `ad-${Date.now()}`,
         title: document.getElementById('adTitle').value.trim(),
         category: document.getElementById('adCategory').value,
         country: document.getElementById('adCountry').value,
@@ -1168,19 +1446,41 @@
         priceUsd: Number(document.getElementById('adPriceUsd').value) || 0,
         seller: document.getElementById('adSeller').value.trim(),
         phone: document.getElementById('adPhone').value.trim(),
-        featured: Boolean(document.getElementById('adBoostOnCreate').checked),
+        featured: false,
         sold: false,
-        photo: photoData,
         desc: document.getElementById('adDesc').value.trim()
       };
 
-      state.ads.unshift(newAd);
-      saveAds();
-      document.getElementById('postAdForm').reset();
-      closePostModal();
-      renderAds();
-      if (state.activeSection === 'mystore') renderMyStore();
-      showToast(state.lang === 'sw' ? 'Tangazo limechapishwa!' : 'Listing published!');
+      try {
+        const photoUrl = await uploadAdPhoto(photoData);
+        const [row] = await supabaseRequest('/rest/v1/ads?select=*', {
+          method: 'POST',
+          headers: { Prefer: 'return=representation' },
+          body: JSON.stringify({
+            owner_id: state.user.id,
+            title: newAd.title,
+            category: newAd.category,
+            country: newAd.country,
+            city: newAd.city,
+            price_usd: newAd.priceUsd,
+            seller: newAd.seller,
+            phone: newAd.phone,
+            featured: newAd.featured,
+            sold: newAd.sold,
+            photo_url: photoUrl,
+            description: newAd.desc
+          })
+        });
+        state.ads.unshift(toAppAd(row));
+        document.getElementById('postAdForm').reset();
+        closePostModal();
+        renderAds();
+        if (state.activeSection === 'mystore') renderMyStore();
+        showToast(state.lang === 'sw' ? 'Tangazo limechapishwa kwa wote!' : 'Listing published for everyone!');
+      } catch (error) {
+        console.error('Publishing listing failed:', error);
+        showToast(state.lang === 'sw' ? 'Tangazo halijachapishwa. Hakikisha Supabase SQL setup imekamilika.' : 'Listing was not published. Confirm the Supabase SQL setup is complete.');
+      }
     }
 
     function openDetailModal(adId) {
@@ -1375,7 +1675,7 @@
         body.innerHTML = `
           <p><strong>Tarehe ya Kuanza Kutumika:</strong> 2026. Sera hii inaeleza jinsi <strong>Vacbusiness Global</strong> inavyoshughulikia taarifa unapoangalia au kuweka matangazo ya biashara, kutumia ubadilishaji wa sarafu, kuweka Boost, au kuwasiliana na wauzaji.</p>
           <p><strong>1. Taarifa Unazoweka:</strong> Unapochapisha tangazo au kutuma ujumbe, taarifa kama kichwa cha tangazo, kundi, nchi, mji, bei, maelezo, picha, na namba ya simu/WhatsApp hutumika kuonyesha tangazo na kuwawezesha wanunuzi kuwasiliana na muuzaji.</p>
-          <p><strong>2. Uhifadhi Kwenye Kifaa:</strong> Katika toleo hili la majaribio, matangazo, ujumbe na mipangilio huhifadhiwa kwenye kifaa hiki (<em>localStorage</em>). Havishirikishwi na watumiaji wengine wala kuhifadhiwa kwenye seva.</p>
+          <p><strong>2. Uhifadhi Kwenye Kifaa na Seva:</strong> Matangazo ya biashara huchapishwa kwenye Supabase na yanaonekana kwa watumiaji wote. Barua pepe ya akaunti hutumika kuingia na kusimamia matangazo yako. Ujumbe wa ndani na mipangilio ya lugha/nchi huhifadhiwa kwenye kifaa hiki (<em>localStorage</em>); mawasiliano ya muuzaji yanaweza kufanyika kupitia WhatsApp.</p>
           <p><strong>3. Mawasiliano na Malipo ya Boost:</strong> Ukiwasiliana na muuzaji kupitia ujumbe au WhatsApp, mawasiliano hayo hufanyika moja kwa moja kati ya wahusika. Malipo ya Boost/Featured hupangwa kati ya mtumiaji na msimamizi wa jukwaa kulingana na maelekezo yaliyowekwa.</p>
           <p><strong>4. Haki Zako &amp; Usalama:</strong> Unaweza kuhariri, kuweka "Imeuzwa", au kufuta matangazo yako wakati wowote ndani ya sehemu ya <em>Duka Langu &amp; Boost</em>.</p>
         `;
@@ -1384,7 +1684,7 @@
         body.innerHTML = `
           <p><strong>Effective Date:</strong> 2026. This Privacy Policy explains how <strong>Vacbusiness Global</strong> handles information when you browse or post business listings, convert currencies, use Boost placements, or message sellers.</p>
           <p><strong>1. Information You Provide:</strong> When posting a listing or sending a message, details such as listing title, category, country, city, price, description, optional image, and phone/WhatsApp contact are used to display the listing and connect buyers with sellers.</p>
-          <p><strong>2. Local &amp; Device Storage:</strong> In this demo build, listings, messages, and preferences are stored only in this device's browser (<em>localStorage</em>). They are not shared with other users or stored on a central server.</p>
+          <p><strong>2. Device &amp; Server Storage:</strong> Business listings are published to Supabase and are visible to all users. Your account email is used to sign in and manage your listings. Direct messages and language/country preferences are stored in this device's browser (<em>localStorage</em>); seller contact can be handled through WhatsApp.</p>
           <p><strong>3. Seller Contact &amp; Boost Payments:</strong> Direct messages and WhatsApp chats connect users with sellers. Optional Boost/Featured placements follow the payment instructions configured for the platform.</p>
           <p><strong>4. Your Controls:</strong> You can update status, mark items as sold, or delete listings at any time from the <em>My Store &amp; Boost</em> section.</p>
         `;
@@ -1410,6 +1710,7 @@
       renderChecklist();
       renderPrivacy();
       updateUnreadDot();
+      initializeSupabase();
 
       document.querySelectorAll('[data-mobile-section]').forEach((button) => {
         button.addEventListener('click', () => switchSection(button.dataset.mobileSection));

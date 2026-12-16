@@ -52,6 +52,11 @@ set public = excluded.public,
     file_size_limit = excluded.file_size_limit,
     allowed_mime_types = excluded.allowed_mime_types;
 
+drop policy if exists "Anyone can view listing photos" on storage.objects;
+create policy "Anyone can view listing photos"
+  on storage.objects for select
+  using (bucket_id = 'ad-photos');
+
 drop policy if exists "Owners can upload listing photos" on storage.objects;
 create policy "Owners can upload listing photos"
   on storage.objects for insert to authenticated
